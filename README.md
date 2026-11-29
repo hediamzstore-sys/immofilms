@@ -95,6 +95,6 @@ enregistrées dans `data/leads.jsonl` et un avertissement s'affiche dans la cons
   vrais avis clients, puis supprimer les badges `<span class="t-flag">`.
 - Ajouter une page Mentions légales / Impressum et une politique de confidentialité
   (le formulaire collecte des données personnelles : nLPD en Suisse, RGPD en France).
-- Remplacer les photos d'exemple du portfolio par vos propres réalisations.
+- Remplacer les vidéos d'exemple de la section Projets par vos propres réalisations.
 - Selon l'offre Hostinger, le dossier `data/` peut être effacé lors d'un redéploiement :
   l'email reste la copie de référence de chaque demande.

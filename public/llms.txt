@@ -8,7 +8,7 @@
 
 ## Pages principales
 
-- [Accueil](https://immofilms.ch/): présentation, processus, portfolio, tarifs et FAQ
+- [Accueil](https://immofilms.ch/): présentation, processus, projets, tarifs et FAQ
 - [Vidéo immobilière à Genève](https://immofilms.ch/video-immobiliere-geneve.html): offre pour les agences genevoises
 - [Vidéo immobilière à Lausanne et Vaud](https://immofilms.ch/video-immobiliere-lausanne-vaud.html): offre pour les agences vaudoises
 - [Vidéo immobilière en France voisine](https://immofilms.ch/video-immobiliere-france-voisine.html): Haute-Savoie et Pays de Gex
