@@ -34,7 +34,7 @@ async function bootstrap(): Promise<void> {
           'script-src-attr': ["'none'"],
           'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
           'font-src': ["'self'", 'https://fonts.gstatic.com', 'data:'],
-          'img-src': ["'self'", 'data:', 'https://images.unsplash.com'],
+          'img-src': ["'self'", 'data:', 'blob:', 'https://images.unsplash.com'],
           'connect-src': ["'self'"],
           'frame-ancestors': ["'self'"],
           'form-action': ["'self'", 'mailto:'],

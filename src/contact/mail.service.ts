@@ -2,6 +2,7 @@ import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createTransport, Transporter } from 'nodemailer';
 import type { Lead } from './contact.service';
+import type { LeadPhoto } from './photos';
 
 const HTML_ENTITIES: Record<string, string> = {
   '&': '&amp;',
@@ -132,7 +133,11 @@ export class MailService implements OnModuleInit {
     return !!this.transporter;
   }
 
-  async sendLead(lead: Lead): Promise<void> {
+  /**
+   * Envoie la demande par email. Les photos sont jointes dans l'ordre choisi par le client.
+   * `photosNotAttached` : envoi de secours quand les pièces jointes ont été refusées.
+   */
+  async sendLead(lead: Lead, photos: LeadPhoto[] = [], photosNotAttached = false): Promise<void> {
     if (!this.transporter) return;
     const user = this.active.user;
     const from = clean(this.config.get('MAIL_FROM')) || `ImmoFilms.ch <${user}>`;
@@ -143,6 +148,16 @@ export class MailService implements OnModuleInit {
       ['Téléphone', lead.telephone],
       ['Email', lead.email],
       ...(lead.formule ? ([['Formule', lead.formule]] as [string, string][]) : []),
+      ...(lead.photos?.length
+        ? ([
+            [
+              'Photos',
+              photosNotAttached
+                ? `${lead.photos.length} reçue(s), NON jointes à cet email (trop lourdes) : voir ${lead.photosDir ?? 'data/uploads'} sur le serveur, ou demander au client de les renvoyer`
+                : `${lead.photos.length} en pièce(s) jointe(s)`,
+            ],
+          ] as [string, string][])
+        : []),
       ['Date', new Date(lead.date).toLocaleString('fr-CH', { timeZone: 'Europe/Zurich' })],
     ];
 
@@ -176,9 +191,12 @@ export class MailService implements OnModuleInit {
         from,
         to,
         replyTo: `${lead.nom} <${lead.email}>`,
-        subject: `Démo gratuite — ${lead.nom}${lead.formule ? ` (${lead.formule})` : ''}`,
+        subject: `Démo gratuite — ${lead.nom}${lead.formule ? ` (${lead.formule})` : ''}${
+          lead.photos?.length ? ` · ${lead.photos.length} photo${lead.photos.length > 1 ? 's' : ''}` : ''
+        }`,
         text,
         html,
+        attachments: photos.map((p) => ({ filename: p.filename, content: p.buffer, contentType: p.mimetype })),
       });
       this.lastSuccessAt = new Date().toISOString();
       this.lastError = '';
