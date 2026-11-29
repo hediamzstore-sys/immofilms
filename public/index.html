@@ -735,11 +735,10 @@ a.c-line:hover{border-color:rgba(201,164,92,.45);transform:translateX(6px);backg
   .benefits-wrap{grid-template-columns:1fr}
   .phone-col{order:2;margin-top:20px}
   .projets-grid{grid-template-columns:1fr 1fr}
-  .p-card:first-child{grid-column:1/-1;aspect-ratio:16/10;min-height:0}
   .price-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
   .price.featured{order:-1}
   .t-grid{grid-template-columns:1fr;max-width:640px;margin:0 auto}
-  .faq-wrap,.contact-wrap{grid-template-columns:1fr}
+  .faq-wrap,.contact-wrap{grid-template-columns:minmax(0,1fr)}
   .faq-side{position:static}
   .footer-top{grid-template-columns:1fr 1fr}
   .footer-top > div:first-child{grid-column:1/-1}
@@ -751,7 +750,7 @@ a.c-line:hover{border-color:rgba(201,164,92,.45);transform:translateX(6px);backg
   .process-line{display:none}
   .benefit-grid{grid-template-columns:1fr}
   .projets-grid{grid-template-columns:1fr}
-  .p-card,.p-card:first-child{aspect-ratio:4/5}
+  .p-card{aspect-ratio:4/5}
   .form-row{grid-template-columns:1fr;gap:0}
   .hero-actions .btn{width:100%}
   .hero-facts{gap:28px}
@@ -766,6 +765,9 @@ a.c-line:hover{border-color:rgba(201,164,92,.45);transform:translateX(6px);backg
   .wm-sub{display:none}
   .logo-mark{width:40px;height:40px}
   .wm-top{font-size:1.3rem}
+}
+@media (max-width:400px){
+  .phone-glow{width:300px;height:300px}
 }
 @media (hover:none){
   .p-card:hover,.step:hover,.benefit:hover,.t-card:hover{transform:none}
