@@ -558,6 +558,7 @@ em.gold-text{font-style:italic}
 .player-box{width:100%;max-width:1100px;display:flex;flex-direction:column;align-items:center;gap:18px;transform:scale(.96);transition:transform .7s var(--ease)}
 .player.open .player-box{transform:none}
 .player-frame{position:relative;overflow:hidden;border-radius:18px;background:#000;box-shadow:0 60px 120px -30px rgba(0,0,0,1),0 0 0 1px rgba(201,164,92,.3);aspect-ratio:16/9;width:min(100%,calc((100vh - 200px) * 16 / 9))}
+.player-frame.portrait{aspect-ratio:9/16;width:min(100%,calc((100vh - 200px) * 9 / 16))}
 .player-frame video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain}
 .player-title{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.9rem);text-align:center;line-height:1.1}
 .player-close{position:absolute;top:22px;right:22px;width:50px;height:50px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;transition:transform .5s var(--ease),border-color .3s;z-index:2}
@@ -1068,14 +1069,14 @@ a.c-line:hover{border-color:rgba(201,164,92,.45);transform:translateX(6px);backg
     </div>
 
     <div class="projets-grid">
-      <button class="p-card reveal" style="--d:.05s" data-video="/videos/projets/maison-avant-apres.mp4" data-poster="/videos/projets/maison-avant-apres.webp" data-title="Maison – Avant / Après" aria-label="Lire la vidéo : Maison – Avant / Après">
-        <div class="p-media" data-parallax="0.08"><img src="/videos/projets/maison-avant-apres.webp" alt="Aperçu de la vidéo Maison – Avant / Après" width="1280" height="720" loading="lazy" decoding="async"></div>
-        <div class="p-top"><span class="chip gold">Avant / Après</span><span class="chip">34 s</span></div>
+      <button class="p-card reveal" style="--d:.05s" data-video="/videos/projets/maison-reels.mp4" data-poster="/videos/projets/maison-reels.webp" data-format="portrait" data-title="Maison – Format Reels" aria-label="Lire la vidéo : Maison – Format Reels">
+        <div class="p-media" data-parallax="0.08"><img src="/videos/projets/maison-reels.webp" alt="Aperçu de la vidéo Maison – Format Reels" width="576" height="720" loading="lazy" decoding="async"></div>
+        <div class="p-top"><span class="chip gold">Reels 9:16</span><span class="chip">32 s</span></div>
         <span class="p-play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg></span>
         <div class="p-info">
           <small>Maison</small>
           <h3>Maison</h3>
-          <p class="p-desc">Chaque pièce avant, puis après retouche de la lumière et de la netteté.</p>
+          <p class="p-desc">Une villa présentée en vidéo verticale, prête pour Instagram, TikTok et Airbnb.</p>
         </div>
       </button>
 
@@ -1092,7 +1093,7 @@ a.c-line:hover{border-color:rgba(201,164,92,.45);transform:translateX(6px);backg
 
       <button class="p-card reveal" style="--d:.19s" data-video="/videos/projets/immeuble-visite.mp4" data-poster="/videos/projets/immeuble-visite.webp" data-title="Immeuble" aria-label="Lire la vidéo : Immeuble">
         <div class="p-media" data-parallax="0.08"><img src="/videos/projets/immeuble-visite.webp" alt="Aperçu de la vidéo Immeuble" width="1280" height="720" loading="lazy" decoding="async"></div>
-        <div class="p-top"><span class="chip gold">Visite douce</span><span class="chip">28 s</span></div>
+        <div class="p-top"><span class="chip gold">Visite douce</span><span class="chip">25 s</span></div>
         <span class="p-play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg></span>
         <div class="p-info">
           <small>Immeuble</small>
@@ -1606,6 +1607,7 @@ const CONFIG = {
   let lastFocus = null;
   function openPlayer(card){
     lastFocus = document.activeElement;
+    $('#playerFrame').classList.toggle('portrait', card.dataset.format === 'portrait');
     video.poster = card.dataset.poster;
     video.src = card.dataset.video;
     plTitle.textContent = card.dataset.title;
