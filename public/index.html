@@ -561,6 +561,9 @@ em.gold-text{font-style:italic}
 .ba{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);background:var(--panel);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--pos:50%}
 .ba.r34{aspect-ratio:3/4}
 .ba.r43{aspect-ratio:4/3}
+.ba.r45{aspect-ratio:4/5}
+.ba-grid-2{grid-template-columns:3fr 5fr}
+.ba-grid + .ba-grid{margin-top:clamp(36px,4vw,56px)}
 .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 .ba .ba-after{clip-path:inset(0 0 0 var(--pos))}
 .ba .chip{position:absolute;top:16px;pointer-events:none;z-index:2}
@@ -1182,6 +1185,30 @@ a.c-line:hover{border-color:rgba(201,164,92,.45);transform:translateX(6px);backg
             <span class="chip l">Avant</span><span class="chip gold r">Après</span>
             <span class="ba-bar"></span>
             <span class="ba-handle" role="slider" tabindex="0" aria-label="Comparer la chambre avant et après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ba-grid ba-grid-2">
+        <div class="ba-item reveal" style="--d:.05s">
+          <h3>Piscine</h3>
+          <div class="ba r45">
+            <img src="/assets/piscine-avant.jpg" alt="Piscine avant la mise en scène : bassin vide et terrasse sans mobilier" width="709" height="702" loading="lazy" decoding="async">
+            <img class="ba-after" src="/assets/piscine-apres.jpg" alt="La même piscine après la mise en scène virtuelle : bassin rempli, transats, parasol et bouées" width="566" height="713" loading="lazy" decoding="async">
+            <span class="chip l">Avant</span><span class="chip gold r">Après</span>
+            <span class="ba-bar"></span>
+            <span class="ba-handle" role="slider" tabindex="0" aria-label="Comparer la piscine avant et après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
+
+        <div class="ba-item reveal" style="--d:.15s">
+          <h3>Jardin</h3>
+          <div class="ba r43">
+            <img src="/assets/jardin-avant.jpg" alt="Jardin avant la retouche : pelouse sèche et lumière à contre-jour" width="1024" height="768" loading="lazy" decoding="async">
+            <img class="ba-after" src="/assets/jardin-apres.jpg" alt="Le même jardin après la retouche : pelouse verte et lumière équilibrée" width="1195" height="896" loading="lazy" decoding="async">
+            <span class="chip l">Avant</span><span class="chip gold r">Après</span>
+            <span class="ba-bar"></span>
+            <span class="ba-handle" role="slider" tabindex="0" aria-label="Comparer le jardin avant et après" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           </div>
         </div>
       </div>
